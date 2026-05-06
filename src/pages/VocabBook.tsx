@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
 import { useApp } from '../context/AppContext'
 import { useTTS } from '../hooks/useTTS'
 
@@ -32,9 +33,30 @@ export default function VocabBookPage() {
     markReviewed(char)
   }
 
+  const isNative = Capacitor.isNativePlatform()
+  const canPlayGame = !isNative && activeVocab.length >= 2
+
   return (
     <div className="space-y-4 py-2">
-      <h2 className="text-xl font-black text-gray-800 text-center">📝 生字本</h2>
+      <div className="relative">
+        <h2 className="text-xl font-black text-gray-800 text-center">📝 生字本</h2>
+        <button
+          onClick={() => canPlayGame && navigate('/game/balloon')}
+          disabled={!canPlayGame}
+          className={`absolute right-0 top-1/2 -translate-y-1/2 px-4 py-1.5 rounded-full text-sm font-black text-white shadow-[0_2px_0_var(--color-shadow)] active:scale-95 transition-all ${
+            canPlayGame ? 'bg-[var(--color-primary)]' : 'bg-gray-300 cursor-not-allowed'
+          }`}
+          title={
+            isNative
+              ? '请在浏览器里打开'
+              : activeVocab.length < 2
+                ? '至少需要 2 个生字才能玩'
+                : ''
+          }
+        >
+          🎈 打气球
+        </button>
+      </div>
       <p className="text-sm text-gray-400 text-center">共 {activeVocab.length} 个生字　点击听发音</p>
 
       {/* Render rows of 5, with inline detail panel after each row */}

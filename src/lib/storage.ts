@@ -10,6 +10,7 @@ const KEYS = {
   SETTINGS: `${p}settings`,
   BOOK_READ_RECORDS: `${p}book_records`,
   REWARD_CARDS: `${p}reward_cards`,
+  BALLOON_LEADERBOARD: `${p}balloon_leaderboard`,
   DEVICE_ID: `${p}device_id`,
   UNLOCKED: `${p}unlocked`,
 } as const
@@ -22,6 +23,7 @@ const ALL_STORAGE_KEYS = [
   KEYS.SETTINGS,
   KEYS.BOOK_READ_RECORDS,
   KEYS.REWARD_CARDS,
+  KEYS.BALLOON_LEADERBOARD,
 ] as const
 
 export function getItem<T>(key: string, fallback: T): T {

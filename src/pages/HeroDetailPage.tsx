@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { getCharacterById, theme } from '../config/theme'
 import UltramanAvatar from '../components/shared/UltramanAvatar'
+import { getEntryFor } from '../lib/balloon-game/leaderboard'
 
 export default function HeroDetailPage() {
   const { heroId } = useParams<{ heroId: string }>()
@@ -13,6 +14,7 @@ export default function HeroDetailPage() {
   const character = heroId ? getCharacterById(heroId) : undefined
   const stat = heroStats.find(h => h.id === heroId)
   const cards = heroId ? getRewardCardsForHero(heroId) : []
+  const balloon = heroId ? getEntryFor(heroId) : null
 
   if (!character || !heroId) {
     return (
@@ -62,6 +64,23 @@ export default function HeroDetailPage() {
         </div>
       )}
 
+      {/* Balloon game stats — wins-focused, positive only */}
+      {balloon && balloon.gamesPlayed > 0 && (
+        <div className="bg-[var(--color-bg-warm)] rounded-2xl p-4 border border-[var(--color-border)] space-y-3">
+          <h3 className="text-base font-black text-gray-800">🎈 打气球战绩</h3>
+          <div className="flex items-center justify-around text-center">
+            <BalloonStat icon="🎈" value={balloon.wins} label="胜利" highlight />
+            <BalloonStat icon="🎯" value={balloon.totalScore} label="抓到气球" />
+            <BalloonStat icon="🎮" value={balloon.gamesPlayed} label="场次" />
+          </div>
+          {balloon.lastPlayed && (
+            <p className="text-xs text-gray-400 text-center pt-1 border-t border-[var(--color-border)]">
+              上次游玩：{balloon.lastPlayed.slice(0, 10)}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Reward cards */}
       <div>
         <h3 className="text-base font-black text-gray-800 mb-3">
@@ -101,6 +120,18 @@ export default function HeroDetailPage() {
           />
         </div>
       )}
+    </div>
+  )
+}
+
+function BalloonStat({ icon, value, label, highlight = false }: { icon: string; value: number; label: string; highlight?: boolean }) {
+  return (
+    <div className="flex flex-col items-center gap-0.5">
+      <div className="text-2xl">{icon}</div>
+      <div className={`text-2xl font-black tabular-nums ${highlight ? 'text-[var(--color-primary)]' : 'text-gray-700'}`}>
+        {value}
+      </div>
+      <div className="text-[10px] text-gray-400 font-bold">{label}</div>
     </div>
   )
 }

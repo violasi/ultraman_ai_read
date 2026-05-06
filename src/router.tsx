@@ -9,6 +9,7 @@ import BookReadPage from './pages/BookReadPage'
 import BookLibraryPage from './pages/BookLibraryPage'
 import BookManagePage from './pages/BookManagePage'
 import VocabReviewPage from './pages/VocabReviewPage'
+import BalloonGamePage from './pages/BalloonGamePage'
 
 export const router = createHashRouter([
   {
@@ -24,6 +25,7 @@ export const router = createHashRouter([
       { path: 'heroes/:heroId', element: <HeroDetailPage /> },
       { path: 'vocab', element: <VocabBookPage /> },
       { path: 'vocab/review/:char', element: <VocabReviewPage /> },
+      { path: 'game/balloon', element: <BalloonGamePage /> },
       { path: 'settings', element: <SettingsPage /> },
     ],
   },
